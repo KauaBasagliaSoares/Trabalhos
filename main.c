@@ -1,74 +1,71 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "estacionamento.h"
+#include "frutas.h"
 
 int main() {
-    Veiculo veiculos[MAX_VAGAS];
-    int totalVeiculos = 0;
+
+    Venda vendas[MAX_VENDAS];
+    int total = 0;
     int opcao;
 
-    carregarDados(veiculos, &totalVeiculos);
+    carregarBinario(vendas, &total);
 
     do {
-        printf("\n=================================\n");
-        printf("      SISTEMA ESTACIONAMENTO\n");
-        printf("=================================\n");
-        printf("1 - Registrar Entrada\n");
-        printf("2 - Registrar Saida\n");
-        printf("3 - Buscar Veiculo\n");
-        printf("4 - Listar Veiculos\n");
-        printf("5 - Mostrar Vagas Livres\n");
-        printf("6 - Mostrar Vagas Ocupadas\n");
-        printf("7 - Alterar Cadastro\n");
-        printf("8 - Mapa do Estacionamento\n");
-        printf("9 - Salvar e Sair\n");
-        printf("Escolha uma opcao: ");
+
+        printf("\n*****************************\n");
+        printf(" SISTEMA DE FRUTAS\n");
+        printf("*****************************\n");
+        printf("1 - Importar arquivo TXT\n");
+        printf("2 - Relatorio diario\n");
+        printf("3 - Relatorio mensal\n");
+        printf("4 - Relatorio anual\n");
+        printf("5 - Fruta mais vendida\n");
+        printf("6 - Faturamento total\n");
+        printf("7 - Salvar em DAT\n");
+        printf("8 - Encerrar\n");
+        printf("*****************************\n");
+        printf("Opcao: ");
         scanf("%d", &opcao);
 
         switch(opcao) {
+
             case 1:
-                registrarEntrada(veiculos, &totalVeiculos);
+                importarTXT(vendas, &total);
                 break;
 
             case 2:
-                registrarSaida(veiculos, &totalVeiculos);
+                relatorioDiario(vendas, total);
                 break;
 
             case 3:
-                buscarVeiculo(veiculos, totalVeiculos);
+                relatorioMensal(vendas, total);
                 break;
 
             case 4:
-                listarVeiculos(veiculos, totalVeiculos);
+                relatorioAnual(vendas, total);
                 break;
 
             case 5:
-                mostrarVagasLivres(totalVeiculos);
+                frutaMaisVendida(vendas, total);
                 break;
 
             case 6:
-                mostrarVagasOcupadas(totalVeiculos);
+                faturamentoTotal(vendas, total);
                 break;
 
             case 7:
-                alterarCadastro(veiculos, totalVeiculos);
+                salvarBinario(vendas, total);
                 break;
 
             case 8:
-                mostrarMapa(veiculos, totalVeiculos);
-                break;
-
-            case 9:
-                salvarDados(veiculos, totalVeiculos);
-                printf("\nDados salvos com sucesso!\n");
-                printf("Encerrando sistema...\n");
+                printf("\nEncerrando...\n");
                 break;
 
             default:
                 printf("\nOpcao invalida!\n");
         }
 
-    } while(opcao != 9);
+    } while(opcao != 8);
 
     return 0;
 }
